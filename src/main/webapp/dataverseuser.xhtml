@@ -760,8 +760,7 @@
                                         <p:inputText id="userName" styleClass="form-control"
                                                      validator="#{DataverseUserPage.validateUserName}"
                                                      value="#{DataverseUserPage.username}"
-                                                     disabled="#{DataverseUserPage.editMode != 'CREATE'}"
-                                                     binding="#{DataverseUserPage.usernameField}"/>
+                                                     disabled="#{DataverseUserPage.editMode != 'CREATE'}"/>
                                         <p:message for="userName" display="text" />
                                     </div>
                                 </div>

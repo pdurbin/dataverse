@@ -144,7 +144,7 @@ public class DataverseUserPage implements java.io.Serializable {
     private List<UserNotification> notificationsList;
     private int activeIndex;
     private String selectTab = "dataRelatedToMe";
-    UIInput usernameField;
+    private static final String USERNAME_FIELD_CLIENT_ID = "dataverseUserForm:accountInfoView:userName";
 
     
     private String username;
@@ -344,10 +344,15 @@ public class DataverseUserPage implements java.io.Serializable {
                     builtinUser.getUserName(), userDisplayInfo, false);
             if ( au == null ) {
                 // Username already exists, show an error message
-                getUsernameField().setValid(false);
                 FacesMessage message = new FacesMessage(FacesMessage.SEVERITY_ERROR, BundleUtil.getStringFromBundle("user.username.taken"), null);
                 FacesContext context = FacesContext.getCurrentInstance();
-                context.addMessage(getUsernameField().getClientId(context), message);
+                // Looked up on demand rather than bound, because a component binding
+                // on this @ViewScoped bean would survive across requests (JSF1104).
+                UIComponent usernameField = context.getViewRoot().findComponent(USERNAME_FIELD_CLIENT_ID);
+                if (usernameField instanceof UIInput usernameInput) {
+                    usernameInput.setValid(false);
+                }
+                context.addMessage(usernameField != null ? usernameField.getClientId(context) : null, message);
                 return null;
             }
             
@@ -400,6 +405,9 @@ public class DataverseUserPage implements java.io.Serializable {
             currentUser.setMutedEmails(mutedEmails);
             currentUser.setMutedNotifications(mutedNotifications);
             String emailBeforeUpdate = currentUser.getEmail();
+            // We set these field can be blanked out. See #12989.
+            currentUser.setAffiliation(userDisplayInfo.getAffiliation());
+            currentUser.setPosition(userDisplayInfo.getPosition());
             AuthenticatedUser savedUser = authenticationService.updateAuthenticatedUser(currentUser, userDisplayInfo);
             String emailAfterUpdate = savedUser.getEmail();
             editMode = null;
@@ -712,14 +720,6 @@ public class DataverseUserPage implements java.io.Serializable {
 
     public void setSelectTab(String selectTab) {
         this.selectTab = selectTab;
-    }
-
-    public UIInput getUsernameField() {
-        return usernameField;
-    }
-
-    public void setUsernameField(UIInput usernameField) {
-        this.usernameField = usernameField;
     }
 
     public String getUsername() {
