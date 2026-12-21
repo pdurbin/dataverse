@@ -74,6 +74,15 @@ public class InfoIT {
     }
 
     @Test
+    public void testGetFun() {
+        Response response = given().get("/api/info/fun");
+        response.prettyPrint();
+        response.then().assertThat().statusCode(OK.getStatusCode())
+                .body("data.quote", equalTo("I often think about how lucky we all were that the best stuff came out when we were the most impressionable."))
+                .body("data.author", equalTo("Pablo Hidalgo"));
+    }
+
+    @Test
     public void testGetServer() {
         Response response = given().urlEncodingEnabled(false)
                 .get("/api/info/server");

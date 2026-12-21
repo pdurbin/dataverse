@@ -6898,6 +6898,37 @@ The fully expanded example above (without environment variables) looks like this
 
   curl "https://demo.dataverse.org/api/info/server"
 
+Show a Funny Quote
+~~~~~~~~~~~~~~~~~~
+
+|CORS| Get a funny quote and its author. This is a test endpoint, useful for practicing changes across the backend, client libraries and frontend:
+
+.. note:: See :ref:`curl-examples-and-environment-variables` if you are unfamiliar with the use of export below.
+
+.. code-block:: bash
+
+  export SERVER_URL=https://demo.dataverse.org
+
+  curl "$SERVER_URL/api/info/fun"
+
+The fully expanded example above (without environment variables) looks like this:
+
+.. code-block:: bash
+
+  curl "https://demo.dataverse.org/api/info/fun"
+
+The response looks like this:
+
+.. code-block:: json
+
+  {
+    "status": "OK",
+    "data": {
+      "quote": "I often think about how lucky we all were that the best stuff came out when we were the most impressionable.",
+      "author": "Pablo Hidalgo"
+    }
+  }
+
 .. _show-custom-popup-for-publishing-datasets:
 
 Show Custom Popup Text for Publishing Datasets

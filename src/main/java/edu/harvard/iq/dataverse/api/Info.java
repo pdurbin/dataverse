@@ -107,6 +107,18 @@ public class Info extends AbstractApiBean {
     }
 
     @GET
+    @Path("fun")
+    @Operation(summary = "Returns a funny quote",
+            description = "Returns a funny quote and its author. A test endpoint, for practice and for fun.")
+    @APIResponse(responseCode = "200",
+                 description = "A quote and its author")
+    public Response getFun() {
+        return ok(JsonUtil.createObjectBuilder()
+                .add("quote", "I often think about how lucky we all were that the best stuff came out when we were the most impressionable.")
+                .add("author", "Pablo Hidalgo"));
+    }
+
+    @GET
     @Path("applicationTermsOfUse")
     @Operation(summary = "Returns application terms of use",
             description = "Returns the general application terms of use that users agree to during signup, optionally localized by language code.")
