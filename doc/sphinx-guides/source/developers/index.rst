@@ -13,6 +13,7 @@ Developer Guide
 
    intro
    dev-environment
+   full-stack
    windows
    tips
    troubleshooting

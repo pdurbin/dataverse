@@ -26,7 +26,7 @@ After some time you should be able to log in to the classic, Java Server Faces (
 - username: dataverseAdmin
 - password: admin1
 
-You are encouraged to also run, use, and hack on the modern, React-based, Single Page Application (SPA) web interface, which makes use of the backend services you just started in Docker. See https://github.com/IQSS/dataverse-frontend for details on building and starting the new UI.
+You are encouraged to also run, use, and hack on the modern, React-based, Single Page Application (SPA) web interface, which makes use of the backend services you just started in Docker. See https://github.com/IQSS/dataverse-frontend for details on building and starting the new UI. To carry a change through the backend, the JavaScript client and the new UI, see :doc:`full-stack`.
 
 Detailed Steps
 --------------
